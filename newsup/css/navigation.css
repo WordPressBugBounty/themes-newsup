@@ -1,20 +1,9 @@
 /**
- * Newsup Independent Navigation Styles (navigation.css)
- * Self-contained, zero-dependency menu system replacing legacy Bootstrap navbar CSS.
- *
- * Covers:
- *  - Navbar flexbar layout & alignment
- *  - Responsive desktop vs. mobile collapse toggle
- *  - Primary dropdowns & multi-level horizontal flyouts (Level 3+)
- *  - Submenu caret indicators (desktop arrows & mobile +/- buttons)
- *  - Offcanvas drawer navigation styling
- *  - Full RTL mirroring support
- *  - WCAG 2.1 AA focus-visible accessibility
+ * Newsup Navigation Styles
  */
-
 /* ==========================================================================
-   1. Base Navbar & Flex Container Resets
-   ========================================================================== */
+  1. Base Navbar & Flex Container Resets
+========================================================================== */
 
 .navbar-wp {
   position: relative;
@@ -25,7 +14,6 @@
   padding: 0;
   width: 100%;
 }
-
 .navbar-wp .container,
 .navbar-wp .container-fluid {
   display: flex;
@@ -34,7 +22,6 @@
   justify-content: space-between;
   width: 100%;
 }
-
 /* Navbar collapse container */
 .navbar-wp .navbar-collapse,
 #navbar-wp {
@@ -44,8 +31,8 @@
 }
 
 /* ==========================================================================
-   2. Desktop (>= 992px) Expanded State
-   ========================================================================== */
+  2. Desktop (>= 992px) Expanded State
+========================================================================== */
 
 @media (min-width: 992px) {
   #navbar-wp,
@@ -56,7 +43,6 @@
     height: auto !important;
     visibility: visible !important;
   }
-
   .navbar-wp .navbar-nav {
     display: flex;
     flex-direction: row;
@@ -66,16 +52,13 @@
     margin: 0;
     padding: 0;
   }
-
   .navbar-wp .navbar-nav.ml-auto {
     margin-left: auto !important;
   }
-
   .navbar-wp .navbar-nav > li {
     position: relative;
     display: inline-block;
   }
-
   .navbar-wp .navbar-nav > li > a.nav-link,
   .navbar-wp .navbar-nav > li > a {
     display: block;
@@ -83,41 +66,26 @@
     text-decoration: none;
     transition: color 0.2s ease, background 0.2s ease;
   }
-
-  /* Active & Hover indicator */
-  .mg-headwidget .navbar-wp .navbar-nav > li > a:hover,
-  .mg-headwidget .navbar-wp .navbar-nav > li > a:focus,
-  .mg-headwidget .navbar-wp .navbar-nav > li.active > a,
-  .mg-headwidget .navbar-wp .navbar-nav > li.current-menu-item > a,
-  .mg-headwidget .navbar-wp .navbar-nav > li.current_page_item > a,
-  .mg-headwidget .navbar-wp .navbar-nav > li.current-menu-ancestor > a,
-  .mg-headwidget .navbar-wp .navbar-nav > li > a.active {
-    color: var(--newsup-menu-hover-text, #ffffff);
-    background: var(--newsup-menu-hover-bg, var(--grady-color, var(--pri-color, #1151d3)));
-  }
-
   .navbar-toggler {
     display: none !important;
   }
 }
 
 /* ==========================================================================
-   3. Mobile (< 992px) Collapsible State
-   ========================================================================== */
+  3. Mobile (< 992px) Collapsible State
+========================================================================== */
 
 @media (max-width: 991.98px) {
   #navbar-wp:not(.show),
   .navbar-wp .collapse:not(.show) {
     display: none !important;
   }
-
   #navbar-wp.show,
   .navbar-wp .collapse.show {
     display: block !important;
     width: 100%;
     animation: newsupNavFadeIn 0.25s ease-out;
   }
-
   @keyframes newsupNavFadeIn {
     from {
       opacity: 0;
@@ -128,7 +96,6 @@
       transform: translateY(0);
     }
   }
-
   .navbar-wp .navbar-nav {
     display: flex;
     flex-direction: column;
@@ -137,14 +104,13 @@
     list-style: none;
     margin: 0;
   }
-
   .navbar-wp .navbar-nav > li {
     width: 100%;
     display: block;
     border-bottom: 0;
   }
   li.active.home {
-      display: none;
+    display: none;
   }
   .navbar-wp .navbar-nav > li > a.nav-link,
   .navbar-wp .navbar-nav > li > a {
@@ -155,8 +121,8 @@
 }
 
 /* ==========================================================================
-   4. Dropdown Menus & Multi-Level Flyout Positioning
-   ========================================================================== */
+  4. Dropdown Menus & Multi-Level Flyout Positioning
+========================================================================== */
 
 /* Self-contained Dropdown Menu */
 .navbar-wp .dropdown-menu {
@@ -169,17 +135,13 @@
   padding: 0 0;
   margin: 0;
   list-style: none;
-  background-color: var(--newsup-dropdown-bg, #1f2024);
   background-clip: padding-box;
-  border: 1px solid var(--newsup-dropdown-border, rgba(255, 255, 255, 0.08));
   border-radius: 4px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
-
 .navbar-wp .dropdown-menu.show {
   display: block;
 }
-
 /* Dropdown items */
 .navbar-wp .dropdown-menu > li {
   position: relative;
@@ -188,7 +150,6 @@
   padding: 0;
   margin: 0;
 }
-
 .navbar-wp .dropdown-menu > li > a,
 .navbar-wp .dropdown-menu .dropdown-item {
   display: block;
@@ -196,37 +157,23 @@
   padding: 9px 18px;
   clear: both;
   font-weight: 400;
-  color: var(--newsup-dropdown-color, #ffffff);
   text-decoration: none;
   white-space: normal;
-  background-color: transparent;
   border: 0;
   transition: background-color 0.15s ease, color 0.15s ease;
   box-sizing: border-box;
 }
-
 .navbar-wp .dropdown-menu > li > a:hover,
 .navbar-wp .dropdown-menu > li > a:focus,
 .navbar-wp .dropdown-menu .dropdown-item:hover,
 .navbar-wp .dropdown-menu .dropdown-item:focus {
-  background: var(--newsup-dropdown-hover-bg, var(--grady-color, var(--pri-color, #1151d3)));
-  color: var(--newsup-dropdown-hover-color, #ffffff);
   text-decoration: none;
 }
-
-.navbar-wp .dropdown-menu > .active > a,
-.navbar-wp .dropdown-menu > .current-menu-item > a,
-.navbar-wp .dropdown-menu .dropdown-item.active {
-  background: var(--newsup-dropdown-hover-bg, var(--grady-color, var(--pri-color, #1151d3)));
-  color: var(--newsup-dropdown-hover-color, #ffffff);
-}
-
 /* Multi-level nested dropdowns (Level 3+) on Desktop: Open NEXT TO parent item, NOT below */
 @media (min-width: 992px) {
   .navbar-nav:not(.sm-collapsible) .dropdown-menu > li {
     position: relative;
   }
-
   .navbar-nav:not(.sm-collapsible) .dropdown-menu .dropdown-menu,
   .navbar-wp:not(.sm-collapsible) .dropdown-menu .dropdown-menu {
     position: absolute;
@@ -235,7 +182,6 @@
     margin-top: -1px;
     margin-left: 0;
   }
-
   /* RTL mode: open to the left */
   .sm-rtl:not(.sm-collapsible) .dropdown-menu .dropdown-menu,
   [dir="rtl"] .navbar-nav:not(.sm-collapsible) .dropdown-menu .dropdown-menu,
@@ -247,8 +193,8 @@
 }
 
 /* ==========================================================================
-   5. Submenu Caret Indicators (.sub-arrow)
-   ========================================================================== */
+  5. Submenu Caret Indicators (.sub-arrow)
+========================================================================== */
 
 /* Desktop carets for top navbar items (pointing down) */
 @media (min-width: 992px) {
@@ -262,26 +208,21 @@
     border-right: 4px solid transparent;
     border-left: 4px solid transparent;
   }
-
   /* Desktop carets for nested dropdown items (pointing right) */
   .navbar-nav:not(.sm-collapsible) .dropdown-item .sub-arrow,
   .navbar-nav:not(.sm-collapsible) .dropdown-menu a.has-submenu .sub-arrow {
     position: absolute;
     top: 50%;
-    right: 12px;
     margin-top: -3px;
     width: 0;
     height: 0;
     border-top: 4px solid transparent;
     border-bottom: 4px solid transparent;
-    border-left: 4px solid currentColor;
   }
-
   .navbar-nav:not(.sm-collapsible) .dropdown-item.has-submenu,
   .navbar-nav:not(.sm-collapsible) .dropdown-menu a.has-submenu {
     padding-right: 2.2rem;
   }
-
   /* Desktop RTL caret (pointing left) */
   .sm-rtl:not(.sm-collapsible) .dropdown-item .sub-arrow,
   [dir="rtl"] .navbar-nav:not(.sm-collapsible) .dropdown-item .sub-arrow {
@@ -290,24 +231,15 @@
     border-left: 0;
     border-right: 4px solid currentColor;
   }
-
   .sm-rtl:not(.sm-collapsible) .dropdown-item.has-submenu,
   [dir="rtl"] .navbar-nav:not(.sm-collapsible) .dropdown-item.has-submenu {
     padding-right: 18px;
     padding-left: 2.2rem;
   }
 }
-
 /* Mobile & Collapsible mode carets (+ and - button toggles) */
 .navbar-nav.sm-collapsible .sub-arrow,
 .bs-offcanvas .navbar-nav .sub-arrow {
-  /* position: absolute; */
-  /* top: 50%; */
-  /* right: 6px; */
-  /* transform: translateY(-50%); */
-  /* width: 32px; */
-  /* height: 28px; */
-  /* line-height: 26px; */
   text-align: center;
   color: inherit;
   border: 1px solid rgba(0, 0, 0, .1);
@@ -321,15 +253,6 @@
   user-select: none;
   transition: opacity 0.2s ease, background-color 0.2s ease;
 }
-
-.navbar-nav.sm-collapsible .sub-arrow:hover,
-.navbar-nav.sm-collapsible .sub-arrow:focus,
-.bs-offcanvas .navbar-nav .sub-arrow:hover,
-.bs-offcanvas .navbar-nav .sub-arrow:focus {
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.12);
-}
-
 .navbar-nav.sm-collapsible .sub-arrow::before,
 .bs-offcanvas .navbar-nav .sub-arrow::before {
   content: "+";
@@ -337,20 +260,17 @@
   font-weight: 600;
   line-height: 1;
 }
-
 .navbar-nav.sm-collapsible .highlighted .sub-arrow::before,
 .navbar-nav.sm-collapsible .show > a > .sub-arrow::before,
 .bs-offcanvas .navbar-nav .highlighted .sub-arrow::before,
 .bs-offcanvas .navbar-nav .show > a > .sub-arrow::before {
   content: "\2013";
 }
-
 .navbar-nav.sm-collapsible .has-submenu,
 .bs-offcanvas .navbar-nav .has-submenu {
   padding-right: 44px;
   position: relative;
 }
-
 .navbar-nav.sm-collapsible .dropdown-menu {
   position: static !important;
   float: none;
@@ -360,92 +280,36 @@
   border-left: 0;
   margin: 0;
 }
-
 /* ==========================================================================
-   6. Self-Contained Mobile Hamburger Button (.navbar-toggler)
-   ========================================================================== */
-
-/* .navbar-toggler {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 10px;
-  font-size: 1.25rem;
-  line-height: 1;
-  color: inherit;
-  background-color: transparent;
-  border: 1px solid currentColor;
-  opacity: 0.85;
-  border-radius: 4px;
-  cursor: pointer;
-  outline: none;
-  transition: all 0.2s ease-in-out;
-} */
-
+  6. Self-Contained Mobile Hamburger Button (.navbar-toggler)
+========================================================================== */
 .navbar-toggler:hover,
 .navbar-toggler:focus {
   opacity: 1;
 }
-
 .navbar-toggler:focus-visible {
-  outline: 2px solid var(--pri-color, #1151d3);
+  outline: 2px solid var(--pri-color);
   outline-offset: 2px;
 }
-
-/* .navbar-toggler .burger {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 22px;
-  height: 16px;
-} */
-
-/* .navbar-toggler .burger-line {
-  display: block;
-  width: 100%;
-  height: 2px; 
-  border-radius: 2px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
-} */
-
-/* Animated burger to X when opened */
-/* .navbar-toggler:not(.collapsed) .burger-line:nth-child(1),
-.navbar-toggler[aria-expanded="true"] .burger-line:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-
-.navbar-toggler:not(.collapsed) .burger-line:nth-child(2),
-.navbar-toggler[aria-expanded="true"] .burger-line:nth-child(2) {
-  opacity: 0;
-}
-
-.navbar-toggler:not(.collapsed) .burger-line:nth-child(3),
-.navbar-toggler[aria-expanded="true"] .burger-line:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-} */
-
 /* ==========================================================================
-   7. Accessibility & RTL Support
-   ========================================================================== */
+  7. Accessibility & RTL Support
+========================================================================== */
 
 .navbar-wp a:focus-visible,
 .navbar-wp button:focus-visible {
-  outline: 2px solid var(--pri-color, #1151d3);
+  outline: 2px solid var(--pri-color);
   outline-offset: 2px;
 }
-
 [dir="rtl"] .navbar-nav.sm-collapsible .sub-arrow,
 .sm-rtl.sm-collapsible .sub-arrow {
   right: auto;
   left: 6px;
 }
-
 [dir="rtl"] .navbar-nav.sm-collapsible .has-submenu,
 .sm-rtl.sm-collapsible .has-submenu {
   padding-right: 12px;
   padding-left: 44px;
 }
-
 [dir="rtl"] .navbar-nav.sm-collapsible .dropdown-menu,
 .sm-rtl.sm-collapsible .dropdown-menu {
   padding-left: 0;
@@ -453,7 +317,6 @@
   border-left: none;
   border-right: 2px solid rgba(0, 0, 0, 0.08);
 }
-
 @media (min-width: 992px){
   .navbar-nav .menu-item-has-children .dropdown-menu .dropdown-menu{
     margin-top: -5px;

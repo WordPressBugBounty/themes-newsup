@@ -1,3 +1,7 @@
+= Version 5.7.5
+* Remove Unnecessary CSS code from Navigation.
+* Enhanced Stytling In RTL mode.
+
 = Version 5.7.4
 * Resolved a compatibility issue that affected navigation when using third-party plugins.
 

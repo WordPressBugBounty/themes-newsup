@@ -232,7 +232,7 @@ function newsup_date_display_type() {
     } 
 }
 
-function newsup_post_image_display_type( $post, $is_first_post ) {
+function newsup_post_image_display_type( $post, $is_first_post = false ) {
     $class = get_theme_mod('post_image_type','newsup_post_img_hei') == 'newsup_post_img_hei' ? 'back-img md' :'img';
     if ( has_post_thumbnail() ) { ?>
         <div class="col-12 col-md-6">
