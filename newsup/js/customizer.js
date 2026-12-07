@@ -112,16 +112,18 @@
 		} );
 	} );
 
-	// Footer Background Image
-	wp.customize( 'newsup_footer_widget_background', function( value ) {
-		value.bind( function( newVal ) {
-			if(newVal !== ''){
-				$('footer.footer').css('background-image', 'url(' + newVal + ')');
-			}else{
-				$('footer.footer').removeAttr('style');
-			}
-		});
-	});
+	// Footer Background 
+	wp.customize('newsup_footer_widget_background', function(value) {
+    value.bind(function(newVal) {
+        if (newVal !== '') {
+            $('footer.footer').addClass('back-img');
+            $('footer.footer').css('background-image', 'url("' + newVal + '")');
+        } else {
+            $('footer.footer').removeClass('back-img');
+            $('footer.footer').css('background-image', '');
+        }
+    });
+});
 
 	// Footer Background overlay color.
 	wp.customize( 'newsup_footer_overlay_color', function( value ) {
@@ -129,7 +131,7 @@
 			if(newVal !== ''){
 				$('footer .overlay').css('background', newVal);
 			}else{
-				$('footer .overlay').css('background', '');
+				$('footer .overlay').css('background', '#121026');
 			}
 		} );
 	} );

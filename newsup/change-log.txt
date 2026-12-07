@@ -1,3 +1,6 @@
+= Version 5.7.6
+* Remove Inline Style for Footer.
+
 = Version 5.7.5
 * Remove Unnecessary CSS code from Navigation.
 * Enhanced Stytling In RTL mode.

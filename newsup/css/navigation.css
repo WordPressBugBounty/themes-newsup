@@ -14,8 +14,7 @@
   padding: 0;
   width: 100%;
 }
-.navbar-wp .container,
-.navbar-wp .container-fluid {
+.navbar-wp .container {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
